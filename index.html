@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteo Cedimed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        .portada {
+            position: relative;
+            height: 100vh;
+            background: url("imagenes/background.png") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .overlay {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+        }
+        .logo {
+            height: 70px;
+            margin: 10px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #008080;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        p {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            resize: none;
+        }
+        input[type="number"] {
+            width: 80px;
+            padding: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            background-color: #008080;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #006666;
+        }
+        .resultado {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #222;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="portada">
+        <div class="overlay">
+            <img src="imagenes/Grupo.png" alt="Quirón Salud" class="logo">
+            <h1>Sorteo por Nombres al Azar</h1>
+            <p>¡Buena Suerte!</p>
+            <textarea id="nombres" placeholder="Escribe los nombres separados por coma o salto de línea. Ejemplo:
+Juan David, Katerine, Angie
+o
+Juan David
+Katerine
+Angie"></textarea><br>
+            <input type="number" id="cantidad" placeholder="Cantidad de ganadores" min="1"><br>
+            <button onclick="sortear()">Sortear</button>
+            <div class="resultado" id="resultado"></div>
+        </div>
+    </div>
+
+    <script>
+        function sortear() {
+            let texto = document.getElementById("nombres").value.trim();
+            let cantidad = parseInt(document.getElementById("cantidad").value);
+
+            if (!texto) {
+                alert("Por favor ingresa los nombres de los participantes.");
+                return;
+            }
+            if (!cantidad || cantidad < 1) {
+                alert("Por favor ingresa una cantidad válida de ganadores.");
+                return;
+            }
+
+            // Permite separar por comas o saltos de línea
+            let nombres = texto.split(/,|\n/).map(n => n.trim()).filter(n => n.length > 0);
+
+            if (cantidad > nombres.length) {
+                alert("La cantidad de ganadores no puede ser mayor a los nombres ingresados.");
+                return;
+            }
+
+            // Sorteo sin repetidos
+            let seleccionados = [];
+            let nombresDisponibles = [...nombres];
+            for (let i = 0; i < cantidad; i++) {
+                let randomIndex = Math.floor(Math.random() * nombresDisponibles.length);
+                seleccionados.push(nombresDisponibles[randomIndex]);
+                nombresDisponibles.splice(randomIndex, 1);
+            }
+
+            document.getElementById("resultado").innerHTML =
+                "🎉 Ganador(es): " + seleccionados.join(", ");
+        }
+    </script>
+</body>
+</html>
